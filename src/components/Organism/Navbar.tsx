@@ -37,24 +37,26 @@ export default function Navbar() {
           📚 Books API
         </Link>
 
-        <ul className="flex items-center gap-1">
-          {links
-            .filter(link => !link.adminOnly || isAdmin)
-            .map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={`text-sm px-3 py-2 rounded-lg transition-colors ${
-                    isActive(link.href)
-                      ? "bg-blue-50 text-blue-600 font-medium"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                  }`}
-                >
-                  {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {isAuthenticated && (
+          <ul className="flex items-center gap-1">
+            {links
+              .filter(link => !link.adminOnly || isAdmin)
+              .map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={`text-sm px-3 py-2 rounded-lg transition-colors ${
+                      isActive(link.href)
+                        ? "bg-blue-50 text-blue-600 font-medium"
+                        : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        )}
 
         <div className="flex items-center gap-3">
           {isAuthenticated ? (

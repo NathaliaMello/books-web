@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# books-web
 
-## Getting Started
+Web frontend for [books-api](https://github.com/NathaliaMello/books-api/): browse, create and edit books and
+categories, and rate books. Built with Next.js (App Router), React and TypeScript as a learning project.
 
-First, run the development server:
+<!-- Add 2 or 3 screenshots here, for example: -->
+[Book list](docs/screenshots/books-list.png)
+[New book](docs/screenshots/new_book_admin_only.png)
+[Login](docs/screenshots/login.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Registration and login (JWT issued by the API)
+- Books: list, details, create and edit
+- Categories: list, details and create
+- Rate books 
+- Friendly error and not-found pages
+
+## Tech stack
+
+- Next.js (App Router), React and TypeScript
+- Tailwind CSS
+- Component structure based on Atomic Design (atoms, molecules, organisms)
+- Authentication state in a React context
+
+## Project structure
+
+```
+src/
+  app/            Routes (App Router): books, categories, login, register, error and not-found pages
+  components/     atoms, molecules and organisms
+  contexts/       AuthContext (logged-in user and token)
+  services/       API client and services for auth, books and categories
+  types/          Shared TypeScript types
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+All calls to the backend go through `services/api.ts`, and each feature has its own service
+(`authService`, `bookService`, `categoryService`), so the pages don't know the details of the HTTP calls.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Prerequisites: Node.js v20 and the [books-api](https://github.com/NathaliaMello/books-api/)
+running locally.
 
-## Learn More
+```bash
+npm install
+cp .env.example .env.local     # [CONFIRM: create this file, or describe the variable below]
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description |
+| --- | --- |
+| NEXT_PUBLIC_API_URL | Base URL of books-api, for example http://localhost:8080 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open http://localhost:3000.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Status
 
-## Deploy on Vercel
+Complete as a learning project. The core features work: authentication, books, categories, ratings and the Google Books integration.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+I stopped here on purpose. More endpoints would have been more of the same, so I moved on to a new challenge: microservices, in [ecommerce-quarkus](https://github.com/YOUR-USER/ecommerce-quarkus).
