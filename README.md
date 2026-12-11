@@ -4,7 +4,7 @@ Web frontend for [books-api](https://github.com/NathaliaMello/books-api/): brows
 categories, and rate books. Built with Next.js (App Router), React and TypeScript as a learning project.
 
 <!-- Add 2 or 3 screenshots here, for example: -->
-[Book list](docs/screenshots/books-list.png)
+[Book list](docs/screenshots/book-list.png)
 [New book](docs/screenshots/new_book_admin_only.png)
 [Login](docs/screenshots/login.png)
 
